@@ -13,3 +13,9 @@ test('02 charter thresholds',()=>{
   for(const change of [{duplicates:1},{approved:97},{joined:94},{due:0}])
     assert.ok(!meets({...row,...change}))
 })
+import {route,policy} from '../demo/policy.mjs'
+test('03 unknown exceptions are held',()=>{
+  assert.equal(route('match'),'HR')
+  assert.equal(route('unknown'),'Hold')
+  assert.equal(policy.minimumGroup,5)
+})
