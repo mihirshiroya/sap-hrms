@@ -6,3 +6,4 @@ This track implements the 15 guide stages for an offline demonstration. Human ta
 - [x] 3. Process maps and exception routing — docs/processes.md, demo/policy.mjs
 - [x] 4. Field mapping and role boundaries — mappings/field-mapping.csv, config-specs/permissions.md, demo/access.mjs
 - [x] 5. Mock SSO and metadata access — config-specs/security.md, demo/identity.mjs
+- [x] 6. Effective-dated employee roster — config-specs/ec.md, demo/ec.mjs

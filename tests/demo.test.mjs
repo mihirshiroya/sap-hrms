@@ -36,3 +36,19 @@ test('05 scoped metadata and revocation',()=>{
   assert.throws(()=>d.metadata(t))
   assert.deepEqual(d.audit[0],{correlation:1,event:'login'})
 })
+import {roster,seed} from '../demo/ec.mjs'
+test('06 EC1 effective access across hire, transfer, exit and rehire',()=>{
+  const ec=roster(), id='E-101'
+  const sees=(manager,date)=>allowed({id:manager,role:'Manager'},'team',ec.at(id,date))
+  assert.equal(ec.active('2026-06-01').length,100)
+  ec.change(id,'hire','2026-06-02','Support')
+  ec.change(id,'transfer','2026-06-26','Operations')
+  assert.ok(sees('S','2026-06-25') && !sees('O','2026-06-25'))
+  assert.ok(!sees('S','2026-06-26') && sees('O','2026-06-26'))
+  ec.change(id,'exit','2026-06-30')
+  assert.ok(!sees('O','2026-06-30'))
+  ec.change(id,'rehire','2026-07-01')
+  assert.ok(sees('O','2026-07-01'))
+  assert.throws(()=>ec.change(id,'hire','2026-07-02','Support'))
+  assert.throws(()=>ec.change(id,'exit','2026-02-30'))
+})
