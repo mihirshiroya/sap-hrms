@@ -97,3 +97,19 @@ test('08 T1 time, exceptions, overnight and leave',()=>{
   t.cancelLeave()
   assert.equal(t.report.balance,12)
 })
+import {preview} from '../demo/pay.mjs'
+test('09 P1 replay, hold, separation and privacy',()=>{
+  const t=timesheet(), p={role:'Payroll',id:'P'}, user={role:'Employee',id:'E-101'}
+  const data={id:user.id,period:'2026-06',bonuses:[['A',200],['A',200]]}
+  assert.throws(()=>preview(p,t,data))
+  t.submit([[540,1020]])
+  t.approve('Manager')
+  assert.throws(()=>preview(p,t,{...data,bonuses:[['A',1],['A',2]]}))
+  const run=preview(p,t,data)
+  assert.throws(()=>run.read(user))
+  assert.throws(()=>run.approve({role:'Finance',id:'P'}))
+  run.approve({role:'Finance',id:'F'})
+  assert.throws(()=>run.read({...user,id:'E-017'}))
+  assert.equal(run.read(user).net,2750)
+  assert.equal(run.read(user).ref,'2026-06/E-101')
+})

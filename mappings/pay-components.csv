@@ -1,0 +1,7 @@
+code,description,sign,currency
+BASE,Monthly fixture,1,INR
+BONUS,Unique award,1,INR
+RETRO,Prior period adjustment,1,INR
+UNPAID,Unpaid leave fixture,-1,INR
+DEDUCTION,Other deduction,-1,INR
+TAX,Provided test amount,-1,INR
