@@ -4,3 +4,4 @@ This track implements the 15 guide stages for an offline demonstration. Human ta
 - [x] 1. India intake and isolated fixtures — README.md, docs/DEMO.md, demo/profile.mjs
 - [x] 2. Charter and measurable targets — docs/charter.md, demo/targets.mjs
 - [x] 3. Process maps and exception routing — docs/processes.md, demo/policy.mjs
+- [x] 4. Field mapping and role boundaries — mappings/field-mapping.csv, config-specs/permissions.md, demo/access.mjs

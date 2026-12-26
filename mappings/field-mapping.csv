@@ -1,0 +1,6 @@
+source,target,type,required,rule,owner
+legacyId,id,string,yes,unique E-NNN,HR
+unit,team,string,yes,Support or Operations,HR
+supervisor,manager,string,yes,matches team,HR
+monthly,base,integer,yes,INR nonnegative,Payroll
+annual,leave,integer,yes,days nonnegative,HR

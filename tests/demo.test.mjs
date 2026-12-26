@@ -19,3 +19,9 @@ test('03 unknown exceptions are held',()=>{
   assert.equal(route('unknown'),'Hold')
   assert.equal(policy.minimumGroup,5)
 })
+import {allowed} from '../demo/access.mjs'
+test('04 reject unknown scopes and self-approval',()=>{
+  assert.ok(!allowed({id:'A',role:'Finance'},'approve',{preparer:'A'}))
+  assert.ok(!allowed({id:'A',role:'HR'},'admin'))
+  assert.ok(!allowed(null,'slip'))
+})

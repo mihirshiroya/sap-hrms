@@ -27,3 +27,5 @@ A1      Trends, headcount, attrition, salary          10
 
 EC1     Transfers and exits                           6, 13
 ```
+
+Simulation coverage is tracked in [permissions and test IDs](../config-specs/permissions.md).
