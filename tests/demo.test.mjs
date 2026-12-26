@@ -153,3 +153,19 @@ test('12 trial one rejects corrupt rows, trial two reconciles',()=>{
   rows[1].annual=0
   assert.ok(load(rows).errors.length)
 })
+import {rehearse,reconcile} from '../demo/cycle.mjs'
+test('13 parallel runs and gate failures',()=>{
+  const [june,july]=rehearse()
+  assert.deepEqual(june.totals,{gross:300200,deductions:45000,tax:0,net:255200,posting:255200})
+  assert.deepEqual(july.totals,{gross:299950,deductions:45000,tax:5000,net:249950,posting:249950})
+  for(const cycle of [june,july]){
+    assert.ok(cycle.revoked && cycle.acknowledged && meets(cycle.metrics))
+    assert.equal(cycle.receipt.amount,cycle.totals.net)
+    assert.equal(cycle.report.headcount,100)
+    assert.equal(cycle.report.attrition,1)
+  }
+  const changed=structuredClone(june.slips)
+  changed[0].net++
+  assert.throws(()=>reconcile(changed,false),/Difference/)
+  assert.throws(()=>reconcile(changed.slice(1),false),/Missing/)
+})
