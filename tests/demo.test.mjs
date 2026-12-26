@@ -25,3 +25,14 @@ test('04 reject unknown scopes and self-approval',()=>{
   assert.ok(!allowed({id:'A',role:'HR'},'admin'))
   assert.ok(!allowed(null,'slip'))
 })
+import {directory} from '../demo/identity.mjs'
+test('05 scoped metadata and revocation',()=>{
+  const d=directory(), t=d.signIn('reader')
+  assert.ok(d.metadata(t).includes('team'))
+  assert.throws(()=>directory().metadata(t))
+  assert.throws(()=>d.metadata(d.signIn('P')))
+  assert.throws(()=>d.signIn('root'))
+  d.logout(t)
+  assert.throws(()=>d.metadata(t))
+  assert.deepEqual(d.audit[0],{correlation:1,event:'login'})
+})
