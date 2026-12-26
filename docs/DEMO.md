@@ -8,3 +8,4 @@ This track implements the 15 guide stages for an offline demonstration. Human ta
 - [x] 5. Mock SSO and metadata access — config-specs/security.md, demo/identity.mjs
 - [x] 6. Effective-dated employee roster — config-specs/ec.md, demo/ec.mjs
 - [x] 7. Recruiting and onboarding transitions — config-specs/recruiting.md, config-specs/onboarding.md, demo/hiring.mjs
+- [x] 8. Time exceptions and leave balances — config-specs/time.md, demo/time.mjs

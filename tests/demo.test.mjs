@@ -78,3 +78,22 @@ test('07 R1 and O1 approval, withdrawal, visibility, clearance and rescission',(
     assert.ok(!job.state.account)
   }
 })
+import {timesheet,teamReport} from '../demo/time.mjs'
+test('08 T1 time, exceptions, overnight and leave',()=>{
+  const t=timesheet()
+  t.submit([[540,null]])
+  assert.throws(()=>t.approve('Manager'))
+  t.submit([[540,800],[750,900]])
+  assert.equal(t.report.exception,'Overlap')
+  t.submit([[1320,360]])
+  assert.equal(t.report.hours,7.5)
+  t.submit([[540,1020]])
+  assert.equal(t.report.exportHours,0)
+  assert.throws(()=>t.approve('Employee'))
+  t.approve('Delegate')
+  assert.throws(()=>t.approveLeave(13,'Manager'))
+  t.approveLeave(2,'Manager')
+  assert.deepEqual(teamReport([t,timesheet()]),{hours:7.5,absences:2,exceptions:1})
+  t.cancelLeave()
+  assert.equal(t.report.balance,12)
+})
