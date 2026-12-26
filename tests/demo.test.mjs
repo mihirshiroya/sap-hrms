@@ -52,3 +52,29 @@ test('06 EC1 effective access across hire, transfer, exit and rehire',()=>{
   assert.throws(()=>ec.change(id,'hire','2026-07-02','Support'))
   assert.throws(()=>ec.change(id,'exit','2026-02-30'))
 })
+import {hiring} from '../demo/hiring.mjs'
+test('07 R1 and O1 approval, withdrawal, visibility, clearance and rescission',()=>{
+  const h=hiring()
+  assert.throws(()=>h.advance('posted'))
+  for(const job of [h,hiring()]){
+    ;['approved','posted','applied'].forEach(job.advance)
+    job.schedule('Monday')
+    job.schedule('Tuesday')
+    assert.equal(job.state.invite,'Tuesday')
+    assert.ok(job.visible({role:'Interviewer',id:'I-1'}))
+    assert.ok(!job.visible({role:'Interviewer',id:'I-2'}))
+    if(job===h){
+      job.cancel()
+      assert.throws(()=>job.advance('offered'))
+      continue
+    }
+    ;['offered','accepted','accepted'].forEach(job.advance)
+    assert.equal(job.state.starts,1)
+    assert.equal(job.clear({}),'HR review')
+    assert.equal(job.clear({match:'resolved'}),'Returned')
+    assert.equal(job.clear({match:'resolved',documents:true,equipment:true}),'cleared')
+    job.cancel()
+    assert.deepEqual(job.state.tasks,[])
+    assert.ok(!job.state.account)
+  }
+})
