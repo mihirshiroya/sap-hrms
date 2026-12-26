@@ -6,9 +6,10 @@ Status: BLOCKED
 
 Needs: none
 
-Missing separate PRD, intake answers, access confirmations and partner details. Repository layout and ignore rules are in place.
+India demo intake is documented in docs/intake.md. Live pilot remains blocked on confirmed intake, licences, access and partner details. Demo defaults do not establish human sign-off.
 
-- [ ] 1.1 [AGENT] Create the folder layout in AGENTS.md, a .gitignore for secrets and data files, and copy the PRD to docs/PRD.pdf
+- [x] 1.1 [AGENT] Create the folder layout in AGENTS.md, a .gitignore for secrets and data files, and copy the PRD to docs/PRD.pdf
+  Evidence: docs/PRD.pdf (demo v0.1), .gitignore and repository directories
 - [x] 1.2 [AGENT] Write docs/intake.md with questions: country, pay cycle, pay dates, employee count, legacy systems, budget, licensed modules, tenants
   Evidence: docs/intake.md
 - [ ] 1.3 [HUMAN] Answer the intake questions
