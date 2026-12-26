@@ -14,3 +14,4 @@ This track implements the 15 guide stages for an offline demonstration. Human ta
 - [x] 11. Replay-safe mock interfaces and incident alerts — integrations/india.md, demo/inbox.mjs
 - [x] 12. Two migration trials and control totals — migration/template.csv, migration/README.md, demo/migration.mjs
 - [x] 13. Two-period role rehearsal and per-employee parallel checks — docs/demo-uat.md, demo/cycle.mjs
+- [x] 14. Cutover gates and local launch rehearsal — docs/cutover-runbook.md, demo/cutover.mjs

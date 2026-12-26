@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en-IN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>India · Cutover rehearsal</title>
+<h1>India demo rehearsal</h1>
+<button>Run checks</button>
+<output>HOLD</output>
+<script type="module">
+import {rehearse} from './cycle.mjs'
+import {decision} from './cutover.mjs'
+document.querySelector('button').onclick=()=>{
+  document.querySelector('output').value=decision(rehearse()).status
+}
+</script>
+</html>

@@ -169,3 +169,16 @@ test('13 parallel runs and gate failures',()=>{
   assert.throws(()=>reconcile(changed,false),/Difference/)
   assert.throws(()=>reconcile(changed.slice(1),false),/Missing/)
 })
+import {decision} from '../demo/cutover.mjs'
+test('14 freeze and fallback',()=>{
+  const runs=rehearse()
+  assert.equal(decision(runs).status,'DEMO GO')
+  assert.equal(decision([]).status,'HOLD')
+  assert.equal(decision(runs,true).register,'Incumbent')
+  runs[1].revoked=false
+  assert.equal(decision(runs).status,'HOLD')
+  runs[1].revoked=true
+  runs[0].totals.net++
+  assert.equal(decision(runs).status,'HOLD')
+  assert.equal(decision(runs).outbound,false)
+})
