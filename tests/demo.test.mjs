@@ -127,3 +127,15 @@ test('10 F1 rounding, team limits and A1 suppression',()=>{
   assert.equal(analytics(rows,50,1,'Support').headcount,50)
   assert.deepEqual(analytics(rows,100,1).bands,[null,100])
 })
+import {inbox,revoked} from '../demo/inbox.mjs'
+test('11 interrupted batch, replay and independent revocation',()=>{
+  const bus=inbox(), a={key:'a',group:profile.group,amount:2750}
+  const batch=[a,{...a,key:'b'},{...a,key:'c',uncertain:true},{...a,key:'d',group:'X'}]
+  assert.throws(()=>bus.deliver(batch,1))
+  assert.ok(bus.alerts[0].delayMinutes<=15)
+  for(let i=0;i<2;i++) assert.deepEqual(bus.deliver(batch),{count:2,amount:5500,held:['c'],quarantine:['d']})
+  assert.throws(()=>bus.deliver([{...a,amount:1}]))
+  const exit={event:'exit',id:'E-017'}
+  assert.ok(!revoked(exit,new Map()))
+  assert.ok(revoked(exit,new Map([[exit.id,false]])))
+})
