@@ -113,3 +113,17 @@ test('09 P1 replay, hold, separation and privacy',()=>{
   assert.equal(run.read(user).net,2750)
   assert.equal(run.read(user).ref,'2026-06/E-101')
 })
+import {review,analytics} from '../demo/reports.mjs'
+test('10 F1 rounding, team limits and A1 suppression',()=>{
+  const m={role:'Manager',id:'S'}, row=roster().at('E-042','2026-06-01')
+  assert.throws(()=>review(m,row,[[90,4]]))
+  assert.throws(()=>review({...m,id:'O'},row,[[100,5]]))
+  const form=review(m,row,[[50,4.25],[50,4.26]])
+  assert.equal(form.score,4.26)
+  assert.ok(form.acknowledge({role:'Employee',id:row.id}))
+  const rows=seed().map(r=>({...r,active:true}))
+  assert.deepEqual(analytics(rows.slice(0,4),4,1),{suppressed:true})
+  assert.equal(analytics(rows,0,0).attrition,'N/A')
+  assert.equal(analytics(rows,50,1,'Support').headcount,50)
+  assert.deepEqual(analytics(rows,100,1).bands,[null,100])
+})

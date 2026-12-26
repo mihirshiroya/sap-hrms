@@ -10,3 +10,4 @@ This track implements the 15 guide stages for an offline demonstration. Human ta
 - [x] 7. Recruiting and onboarding transitions — config-specs/recruiting.md, config-specs/onboarding.md, demo/hiring.mjs
 - [x] 8. Time exceptions and leave balances — config-specs/time.md, demo/time.mjs
 - [x] 9. Payroll preview and restricted payslips — mappings/pay-components.csv, config-specs/payroll.md, demo/pay.mjs
+- [x] 10. Weighted reviews and privacy-aware analytics — config-specs/performance.md, config-specs/analytics.md, demo/reports.mjs
