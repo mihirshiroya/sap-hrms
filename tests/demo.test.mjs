@@ -6,3 +6,10 @@ test('01 India sandbox', () => {
   assert.equal(profile.outbound,false)
   assert.equal(new Intl.DateTimeFormat('en-GB',{timeZone:profile.zone}).format(new Date(profile.payday)), '30/06/2026')
 })
+import {meets} from '../demo/targets.mjs'
+test('02 charter thresholds',()=>{
+  const row={joined:95,offers:100,approved:98,due:100,duplicates:0}
+  assert.ok(meets(row))
+  for(const change of [{duplicates:1},{approved:97},{joined:94},{due:0}])
+    assert.ok(!meets({...row,...change}))
+})

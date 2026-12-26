@@ -2,3 +2,4 @@
 
 This track implements the 15 guide stages for an offline demonstration. Human tasks are role rehearsals. No licence, partner, production access, legal validation or real sign-off is implied. See PROGRESS.md for the separate live pilot. Evidence for each milestone is the corresponding numbered test in tests/demo.test.mjs and the files below.
 - [x] 1. India intake and isolated fixtures — README.md, docs/DEMO.md, demo/profile.mjs
+- [x] 2. Charter and measurable targets — docs/charter.md, demo/targets.mjs
