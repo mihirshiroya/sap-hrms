@@ -139,3 +139,17 @@ test('11 interrupted batch, replay and independent revocation',()=>{
   assert.ok(!revoked(exit,new Map()))
   assert.ok(revoked(exit,new Map([[exit.id,false]])))
 })
+import {load,extract} from '../demo/migration.mjs'
+test('12 trial one rejects corrupt rows, trial two reconciles',()=>{
+  const rows=extract()
+  rows.push({...rows[0],unit:'Bad',supervisor:'X',monthly:-1})
+  const first=load(rows)
+  assert.deepEqual(first.errors.map(e=>e[1]),['duplicate','code','manager','amount'])
+  assert.ok(!first.ec)
+  rows.pop()
+  const second=load(rows)
+  assert.deepEqual(second.totals,{people:100,INR:300000,annual:1200})
+  assert.equal(second.ec.active('2026-06-01').length,100)
+  rows[1].annual=0
+  assert.ok(load(rows).errors.length)
+})
