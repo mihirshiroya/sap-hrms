@@ -2,15 +2,46 @@
 <html lang="en-IN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>India · Cutover rehearsal</title>
-<h1>India demo rehearsal</h1>
-<button>Run checks</button>
-<output>HOLD</output>
-<script type="module">
-import {rehearse} from './cycle.mjs'
-import {decision} from './cutover.mjs'
-document.querySelector('button').onclick=()=>{
-  document.querySelector('output').value=decision(rehearse()).status
-}
-</script>
+<title>India · People operations</title>
+<link rel="stylesheet" href="style.css">
+<header><b><i>IN</i> People operations</b><span>India Demo Services</span></header>
+<main>
+<div class="row"><div><small>BENGALURU &nbsp; / &nbsp; IN-MONTHLY</small>
+<h1>Lifecycle rehearsal</h1></div><button id="reset" class="light">Reset demo ↺</button></div>
+<p>Simulated services · Synthetic records · All outbound connections disabled</p>
+<section class="hero">
+<div class="row"><h2>Operations overview</h2>
+<div class="tabs"><button id="june" aria-pressed="true">Jun 2026</button><button id="july" aria-pressed="false">Jul 2026</button></div></div>
+<div class="metrics">
+<div>Active people<strong id="count"></strong></div>
+<div>Net preview<strong id="net"></strong></div>
+<div>Time approved<strong id="approved"></strong></div>
+<div>Attrition<strong id="attrition"></strong></div>
+</div>
+</section>
+<div class="grid">
+<section>
+<small>GUIDED EXERCISE &nbsp; / &nbsp; E-101</small>
+<h2>From offer to review</h2>
+<p>Try the exception paths before advancing. This practice record is separate from the monthly results.</p>
+<progress max="8" value="0"></progress>
+<div id="practice" aria-live="polite"></div>
+</section>
+<section>
+<small>MONTHLY CONTROLS</small>
+<h2>Payroll reconciliation</h2>
+<div id="figures"></div>
+<p id="movement"></p>
+<details><summary>View review and access checks</summary><p id="checks"></p></details>
+</section>
+</div>
+<section>
+<div class="row"><h2>Cutover &amp; handover</h2><output id="status"></output></div>
+<p id="summary" aria-live="polite"></p>
+<div class="actions"><button id="run">Run both periods</button><button id="fault" class="light">Simulate incident</button><button id="rollback" class="light">Use fallback</button></div>
+<details><summary>Session history</summary><ol id="log"></ol></details>
+</section>
+<footer>India pilot · Illustrative INR amounts only · No statutory calculations or payment release</footer>
+</main>
+<script type="module" src="app.mjs"></script>
 </html>

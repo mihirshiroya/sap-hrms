@@ -182,3 +182,14 @@ test('14 freeze and fallback',()=>{
   assert.equal(decision(runs).status,'HOLD')
   assert.equal(decision(runs).outbound,false)
 })
+import {operations} from '../demo/operations.mjs'
+test('15 incident persists until resolved and fallback prevents handover',()=>{
+  const ops=operations(), cycles=rehearse()
+  assert.ok(ops.record('run',cycles).handover)
+  assert.ok(!ops.record('incident',cycles).handover)
+  assert.ok(!ops.record('run',cycles).handover)
+  assert.ok(ops.record('resolve',cycles).handover)
+  assert.ok(!ops.record('fallback',cycles).handover)
+  assert.equal(ops.history.length,5)
+  assert.ok(ops.history.every(r=>!r.outbound))
+})

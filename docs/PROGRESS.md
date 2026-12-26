@@ -1,4 +1,5 @@
 # Pilot progress
+For the separate offline simulation see [India demo milestones](DEMO.md). The statuses below refer only to the live implementation.
 
 ## Step 1: Repository setup and intake
 
