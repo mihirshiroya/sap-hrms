@@ -1,71 +1,134 @@
 <!doctype html>
 <html lang="en-IN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#fafafa">
-<title>Forma · People operations</title>
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<header class="top wrap">
-<a href="#home" class="brand" aria-label="Forma home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M0 11A11 11 0 0 1 11 0v11zm13 0A11 11 0 0 1 24 0v11zM0 24a11 11 0 0 1 11-11v11zm13 0a11 11 0 0 1 11-11v11z"/></svg>Forma</a>
-<nav><button data-act="modules">Product <i data-icon="chevron-down"></i></button><button data-act="how">How it works</button><a href="#analytics">Analytics</a><button data-act="faq">FAQ</button></nav>
-<div class="flex"><a class="tourlink" href="#tour">Guided tour</a><a href="#calendar" class="btn launch">Open app <i data-icon="arrow-up-right"></i></a><button data-act="modules" class="mobile" aria-label="Menu"><i data-icon="menu"></i></button></div>
-</header>
-<main>
-<div id="intro">
-<a class="announce" href="#payroll"><span>New</span> June payroll is ready for review <i data-icon="arrow-right"></i></a>
-<h1>People, Time &amp; Payroll<br>in One Place</h1>
-<p>From onboarding to payday, manage your people,<br class="wide"> track attendance and review payroll together.</p>
-<div class="cta flex"><a href="#calendar" class="btn primary">Explore demo <i data-icon="arrow-right"></i></a><button data-act="how" class="btn">See how it works</button></div>
-</div>
-<div id="shell" class="wrap">
-<aside id="sidebar"></aside>
-<div id="screen"></div>
-<section id="tour" hidden>
-<div class="row"><div><small>BENGALURU &nbsp; / &nbsp; IN-MONTHLY</small>
-<h1>Guided tour</h1></div><button id="reset" class="light">Reset demo ↺</button></div>
-<p>Simulated services · Synthetic records · All outbound connections disabled</p>
-<section class="hero">
-<div class="row"><h2>Operations overview</h2>
-<div class="tabs"><button id="june" aria-pressed="true">Jun 2026</button><button id="july" aria-pressed="false">Jul 2026</button></div></div>
-<div class="metrics">
-<div>Active people<strong id="count"></strong></div>
-<div>Net preview<strong id="net"></strong></div>
-<div>Time approved<strong id="approved"></strong></div>
-<div>Attrition<strong id="attrition"></strong></div>
-</div>
-</section>
-<div class="grid">
-<section>
-<small>GUIDED EXERCISE &nbsp; / &nbsp; E-101</small>
-<h2>From offer to review</h2>
-<p>Try the exception paths before advancing. This practice record is separate from the monthly results.</p>
-<progress max="8" value="0"></progress>
-<div id="practice" aria-live="polite"></div>
-</section>
-<section>
-<small>MONTHLY CONTROLS</small>
-<h2>Payroll reconciliation</h2>
-<div id="figures"></div>
-<p id="movement"></p>
-<details><summary>View review and access checks</summary><p id="checks"></p></details>
-</section>
-</div>
-<section>
-<div class="row"><h2>Cutover &amp; handover</h2><output id="status"></output></div>
-<p id="summary" aria-live="polite"></p>
-<div class="actions"><button id="run">Run both periods</button><button id="fault" class="light">Simulate incident</button><button id="rollback" class="light">Use fallback</button></div>
-<details><summary>Session history</summary><ol id="log"></ol></details>
-</section>
-<p>Illustrative figures only. No statutory calculations or payment release.</p>
-</section>
-</div>
-</main>
-<footer class="wrap row"><span>Forma · India demo &nbsp; / &nbsp; Synthetic data only</span><button data-act="faq">Demo FAQ <i data-icon="circle-help"></i></button></footer>
-<dialog id="modal" aria-labelledby="modal-title"></dialog>
-<div id="toast" role="status"></div>
-<script type="module" src="main.mjs"></script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fafafa" />
+    <title>Forma · People operations</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="top wrap">
+      <a href="#home" class="brand" aria-label="Forma home"
+        ><svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M0 11A11 11 0 0 1 11 0v11zm13 0A11 11 0 0 1 24 0v11zM0 24a11 11 0 0 1 11-11v11zm13 0a11 11 0 0 1 11-11v11z"
+          /></svg
+        >Forma</a
+      >
+      <nav>
+        <button data-act="modules">
+          Product <i data-icon="chevron-down"></i></button
+        ><button data-act="how">How it works</button
+        ><a href="#analytics">Analytics</a><button data-act="faq">FAQ</button>
+      </nav>
+      <div class="flex">
+        <a class="tourlink" href="#tour">Guided tour</a
+        ><a href="#calendar" class="btn launch"
+          >Open app <i data-icon="arrow-up-right"></i></a
+        ><button data-act="modules" class="mobile" aria-label="Menu">
+          <i data-icon="menu"></i>
+        </button>
+      </div>
+    </header>
+    <main>
+      <div id="intro">
+        <a class="announce" href="#payroll"
+          ><span>New</span> June payroll is ready for review
+          <i data-icon="arrow-right"></i
+        ></a>
+        <h1>People, Time &amp; Payroll<br />in One Place</h1>
+        <p>
+          From onboarding to payday, manage your people,<br class="wide" />
+          track attendance and review payroll together.
+        </p>
+        <div class="cta flex">
+          <a href="#calendar" class="btn primary"
+            >Explore demo <i data-icon="arrow-right"></i></a
+          ><button data-act="how" class="btn">See how it works</button>
+        </div>
+      </div>
+      <div id="shell" class="wrap">
+        <aside id="sidebar"></aside>
+        <div id="screen"></div>
+        <section id="tour" hidden>
+          <div class="row">
+            <div>
+              <small>BENGALURU &nbsp; / &nbsp; IN-MONTHLY</small>
+              <h1>Guided tour</h1>
+            </div>
+            <button id="reset" class="light">Reset demo ↺</button>
+          </div>
+          <p>
+            Simulated services · Synthetic records · All outbound connections
+            disabled
+          </p>
+          <section class="hero">
+            <div class="row">
+              <h2>Operations overview</h2>
+              <div class="tabs">
+                <button id="june" aria-pressed="true">Jun 2026</button
+                ><button id="july" aria-pressed="false">Jul 2026</button>
+              </div>
+            </div>
+            <div class="metrics">
+              <div>Active people<strong id="count"></strong></div>
+              <div>Net preview<strong id="net"></strong></div>
+              <div>Time approved<strong id="approved"></strong></div>
+              <div>Attrition<strong id="attrition"></strong></div>
+            </div>
+          </section>
+          <div class="grid">
+            <section>
+              <small>GUIDED EXERCISE &nbsp; / &nbsp; E-101</small>
+              <h2>From offer to review</h2>
+              <p>
+                Try the exception paths before advancing. This practice record
+                is separate from the monthly results.
+              </p>
+              <progress max="8" value="0"></progress>
+              <div id="practice" aria-live="polite"></div>
+            </section>
+            <section>
+              <small>MONTHLY CONTROLS</small>
+              <h2>Payroll reconciliation</h2>
+              <div id="figures"></div>
+              <p id="movement"></p>
+              <details>
+                <summary>View review and access checks</summary>
+                <p id="checks"></p>
+              </details>
+            </section>
+          </div>
+          <section>
+            <div class="row">
+              <h2>Cutover &amp; handover</h2>
+              <output id="status"></output>
+            </div>
+            <p id="summary" aria-live="polite"></p>
+            <div class="actions">
+              <button id="run">Run both periods</button
+              ><button id="fault" class="light">Simulate incident</button
+              ><button id="rollback" class="light">Use fallback</button>
+            </div>
+            <details>
+              <summary>Session history</summary>
+              <ol id="log"></ol>
+            </details>
+          </section>
+          <p>
+            Illustrative figures only. No statutory calculations or payment
+            release.
+          </p>
+        </section>
+      </div>
+    </main>
+    <footer class="wrap row">
+      <span>Forma · India demo &nbsp; / &nbsp; Synthetic data only</span
+      ><button data-act="faq">Demo FAQ <i data-icon="circle-help"></i></button>
+    </footer>
+    <dialog id="modal" aria-labelledby="modal-title"></dialog>
+    <div id="toast" role="status"></div>
+    <script type="module" src="main.mjs"></script>
+  </body>
 </html>

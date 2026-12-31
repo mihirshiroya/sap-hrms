@@ -56,6 +56,69 @@ def exercise(page):
     check("#practice", "Recruiter")
 
 
+
+def workspace(page):
+    def click(name):
+        page.get_by_role("button", name=name, exact=True).first.click()
+
+    def navigate(name):
+        page.locator("#sidebar").get_by_text(name, exact=False).first.click()
+
+    page.locator(".brand").click()
+    expect(page.locator("#intro")).to_be_visible()
+    click("See how it works")
+    expect(page.locator("#modal")).to_contain_text("Find an employee")
+    page.keyboard.press("Escape")
+    page.locator(".cta a").click()
+    click("Week")
+    click("Next Week")
+    expect(page.locator(".heading")).to_contain_text("29 Jun")
+    click("Today")
+    click("Day")
+    click("Schedule 1:1")
+    page.locator("#meeting select[name=day]").select_option("18")
+    click("11:00")
+    expect(page.locator(".agenda")).to_contain_text("1:1 · AS")
+    click("Approve")
+    expect(page.locator(".agenda")).to_contain_text("Conflict")
+    page.locator(".event",has_text="Conflict").click()
+    click("Remove meeting")
+    expect(page.locator(".agenda")).not_to_contain_text("Conflict")
+    page.keyboard.press("Control+k")
+    page.locator("#query").fill("E-001")
+    page.locator("#matches button").first.click()
+    expect(page.locator("#modal")).to_contain_text("10 days available")
+    click("Request leave")
+    page.locator("select[name=start]").select_option("18")
+    click("Submit request")
+    expect(page.locator("#error")).to_contain_text("overlaps")
+    page.locator("select[name=start]").select_option("20")
+    click("Submit request")
+    expect(page.locator(".module")).to_contain_text("Anaya Shah")
+    click("Approved")
+    click("Cancel leave")
+    click("All")
+    expect(page.locator(".module")).to_contain_text("Cancelled")
+    click("Review")
+    click("Decline")
+    expect(page.locator(".module")).to_contain_text("Declined")
+    navigate("People")
+    click("Support")
+    expect(page.locator("tbody")).not_to_contain_text("Operations")
+    navigate("Payroll")
+    click("July")
+    page.locator("tbody button").first.click()
+    expect(page.locator("#modal")).to_contain_text("2,450")
+    click("Close")
+    for section in ["Hiring","Time & leave","Performance","Analytics"]:
+        navigate(section)
+        expect(page.locator(".module h2")).to_have_text(section)
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.locator(".brand").click()
+    page.locator(".announce").click()
+    expect(page.locator(".module")).to_contain_text("2,55,200")
+
+
 root = Path(__file__).resolve().parents[1] / "demo"
 handler = partial(SimpleHTTPRequestHandler, directory=str(root))
 with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_playwright() as p:
@@ -67,6 +130,8 @@ with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_playwright()
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.goto(f"http://127.0.0.1:{server.server_port}/")
         exercise(page)
+        page.set_default_timeout(3500)
+        workspace(page)
         assert not errors, errors
         page.close()
         print(f"Browser rehearsal passed at {width}px")

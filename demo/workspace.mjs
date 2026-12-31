@@ -65,10 +65,7 @@ export function requests() {
       length < 1
     )
       throw Error("Choose working days from 24 Jun through 31 Jul.");
-    if (
-      !people(start).some((p) => p.id === id) ||
-      !people(end).some((p) => p.id === id)
-    )
+    if (days.slice(start, end + 1).some((day) => !ec.at(id, iso(day))?.active))
       throw Error("This employee is inactive for the requested dates.");
     const open = rows.filter(
       (r) => r.id === id && ["Pending", "Approved"].includes(r.status),
@@ -151,4 +148,57 @@ export function agenda(index, rows) {
   if (off.length)
     plan.push({ title: off.length + " on leave", hour: 8, color: 1, off });
   return plan.sort((a, b) => a.hour - b.hour);
+}
+
+// Meetings belong to the current rehearsal, never an external calendar.
+export function planner(flow) {
+  const meetings = [];
+  function away(id, index) {
+    return flow.rows.some(
+      (r) =>
+        r.id === id &&
+        r.status === "Approved" &&
+        r.start <= index &&
+        index <= r.end,
+    );
+  }
+  function events(index) {
+    const extra = meetings
+      .filter((m) => m.index === index)
+      .map((m) => {
+        const conflict = away(m.id, index);
+        return {
+          ...m,
+          title: conflict ? "Conflict" : "1:1 · " + person(m.id).initials,
+          color: conflict ? 2 : 1,
+          conflict,
+        };
+      });
+    return [...agenda(index, flow.rows), ...extra].sort(
+      (a, b) => a.hour - b.hour,
+    );
+  }
+  function slots(id, index) {
+    if (
+      !days.includes(index) ||
+      index < today ||
+      away(id, index) ||
+      !ec.at(id, iso(index))?.active
+    )
+      return [];
+    const busy = events(index);
+    return [9, 10, 11, 12, 13, 14, 15, 16].filter(
+      (hour) =>
+        (index > today || hour > 10) && !busy.some((e) => e.hour === hour),
+    );
+  }
+  function book(id, index, hour) {
+    if (!slots(id, index).includes(hour)) throw Error("Slot unavailable");
+    meetings.push({ id, index, hour });
+  }
+  function remove(index, hour) {
+    const n = meetings.findIndex((m) => m.index === index && m.hour === hour);
+    if (n >= 0) meetings.splice(n, 1);
+  }
+  return { events, slots, book, remove };
 }

@@ -51,3 +51,22 @@ test("reject conflicts, inactive IDs, insufficient balances and invalid ranges",
   flow.add("E-001", 18, 12);
   assert.equal(iso(flow.rows[3].end), "2026-07-10");
 });
+
+import { planner } from "../demo/workspace.mjs";
+test("one-to-ones respect working hours, roster, conflicts and cancellation", () => {
+  const flow = requests(),
+    calendar = planner(flow),
+    id = "E-001";
+  assert.deepEqual(calendar.slots(id, today), [12, 14, 15, 16]);
+  assert.deepEqual(calendar.slots("E-017", 21), []);
+  calendar.book(id, 18, 11);
+  assert.throws(() => calendar.book("E-002", 18, 11));
+  flow.decide(0, "Approved");
+  assert.deepEqual(calendar.slots(id, 18), []);
+  assert.ok(calendar.events(18).find((e) => e.hour === 11).conflict);
+  calendar.remove(18, 11);
+  assert.ok(calendar.slots("E-002", 18).includes(11));
+});
+test("leave may not span an inactive day even when the employee returns", () => {
+  assert.throws(() => requests().add("E-017", 20, 3));
+});
