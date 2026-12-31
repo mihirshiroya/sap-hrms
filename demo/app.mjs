@@ -8,7 +8,7 @@ import {roster} from './ec.mjs'
 
 const $=id=>document.getElementById(id)
 const money=value=>value.toLocaleString('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0})
-const runs=rehearse(), ops=operations()
+export const runs=rehearse(), ops=operations()
 function show(i) {
   const cycle=runs[i]
   for(const [j,id] of ['june','july'].entries()) $(id).setAttribute('aria-pressed',String(i===j))
@@ -19,7 +19,7 @@ function show(i) {
   $('figures').replaceChildren()
   for(const [key,label] of Object.entries({gross:'Gross',deductions:'Deductions',tax:'Tax fixture',net:'Net',posting:'Posting'})){
     const line=document.createElement('div')
-    line.className='row'
+    line.className='row line'
     line.textContent=label
     const amount=document.createElement('b')
     amount.textContent=money(cycle.totals[key])
@@ -54,7 +54,7 @@ function practice(message='') {
   function button(label,fn,secondary=false){
     const btn=document.createElement('button')
     btn.textContent=label
-    if(secondary) btn.className='light'
+    btn.className=secondary?'btn':'btn primary'
     btn.onclick=()=>{
       try { fn() } catch(error) { feedback.textContent=error.message }
     }

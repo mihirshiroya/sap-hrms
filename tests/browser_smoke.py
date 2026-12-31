@@ -15,6 +15,8 @@ def exercise(page):
     def check(selector, text):
         expect(page.locator(selector)).to_contain_text(text)
 
+    page.locator(".launch").click()
+    page.locator("#sidebar").get_by_text("Guided tour").click()
     check("#status", "HOLD")
     check("#net", "2,55,200")
     click("Jul 2026")
